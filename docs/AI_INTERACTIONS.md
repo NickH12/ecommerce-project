@@ -259,3 +259,109 @@ Verified product API returned 18 seeded products and confirmed 404 handling.
 Lessons Learned:
 Feature-scoped prompts allowed the AI to implement product functionality without modifying unrelated modules.
 
+---
+
+## Interaction #8
+
+Date: 2026-06-09
+
+Model:
+Cursor Agent
+
+Objective:
+Implement shopping cart feature.
+
+Result:
+Implemented cart backend queries, cart business logic, all cart endpoints, CartContext methods, CartPage UI, Add to Cart buttons, quantity updates, remove item, clear cart, and cart totals.
+
+Manual Intervention:
+Verified cart flow through the running application.
+
+Lessons Learned:
+After authentication and products were stable, the cart feature could be implemented safely as a focused module without modifying unrelated features.
+
+---
+
+## Interaction #9
+
+Date: 2026-06-09
+
+Model:
+Cursor Agent
+
+Objective:
+Implement checkout and orders.
+
+Result:
+Implemented order creation from cart, transactional order creation, order item snapshots, cart clearing after checkout, order history, order details, CheckoutPage, and OrdersPage.
+
+Modified files:
+- backend/src/repositories/orderRepository.js
+- backend/src/services/orderService.js
+- backend/src/controllers/orderController.js
+- frontend/src/pages/CheckoutPage.jsx
+- frontend/src/pages/OrdersPage.jsx
+
+Manual Intervention:
+Verified the checkout flow and confirmed that orders are created from cart items.
+
+Lessons Learned:
+Once authentication, products, and cart were stable, checkout could be implemented as the final end-to-end business flow.
+
+---
+
+## Interaction #10
+
+Date: 2026-06-09
+
+Model:
+Cursor Agent
+
+Objective:
+Fix missing checkout navigation from the cart page.
+
+Result:
+Added a "Proceed to Checkout" button to CartPage.jsx that appears only when the cart contains items and navigates to `/checkout`.
+
+Modified files:
+- frontend/src/pages/CartPage.jsx
+
+Manual Intervention:
+Identified the missing checkout button during manual UI testing.
+
+Lessons Learned:
+Even when backend functionality works, manual user-flow testing is necessary to catch missing UX actions.
+
+
+--
+
+## Models and Tools Used
+
+### ChatGPT GPT-5
+Used for:
+- Assignment analysis
+- Architecture planning
+- Project auditing
+- Documentation review
+- Requirement validation
+
+### Claude Sonnet 4.6 (Cursor Agent)
+Used for:
+- Project scaffolding
+- Authentication implementation
+- Product catalog implementation
+- Shopping cart implementation
+- Checkout and orders implementation
+- Configuration corrections
+
+### Tools Used
+
+- ChatGPT
+- Cursor Agent
+- Claude Sonnet 4.6
+- Docker Compose
+- Git
+- MySQL
+- React
+- Node.js
+- Express

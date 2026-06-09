@@ -158,7 +158,8 @@ All tables include proper foreign keys, indexes, and constraints.
 
 ## Development Guidelines
 
-Please refer to `engineering-guidelines.md` for:
+Please refer to:
+ `engineering-guidelines.md` for:
 - Code structure and organization
 - Naming conventions
 - Error handling patterns
@@ -248,7 +249,7 @@ Detailed interaction logs are available in:
 
 ## Manual Interventions
 
-### Architecture Review
+### Manual Requirement Review
 
 Issue:
 The initial AI-generated project used PostgreSQL and incorrect application ports.
@@ -256,18 +257,24 @@ The initial AI-generated project used PostgreSQL and incorrect application ports
 Expected:
 The assignment required MySQL, backend port 3001, and frontend port 5173.
 
-Resolution:
-The generated project was reviewed, mismatches were identified manually, and a correction prompt was issued to update all affected files.
-
-### UI Flow Review
-
-Issue:
-The shopping cart page originally lacked a navigation path to checkout.
+Manual Action:
+The generated project was manually reviewed against the assignment requirements. The mismatch was identified before continuing feature implementation.
 
 Resolution:
-The issue was identified during manual testing and corrected by adding a dedicated "Proceed to Checkout" action.
+A focused correction prompt was issued to update the project from PostgreSQL to MySQL and align all ports and configuration files.
+
+Reason:
+The AI generated a strong architecture, but drifted from explicit technical requirements.
 
 ---
+
+### Manual Runtime Verification
+
+Action:
+The application was manually tested using:
+
+```bash
+docker compose up --build
 
 ## Future Improvements
 
