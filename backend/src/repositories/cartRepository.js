@@ -2,28 +2,52 @@ const pool = require('../config/database');
 
 const cartRepository = {
   async findCartByUserId(userId) {
-    // Database query will be implemented later
-    return { message: 'Cart repository - findCartByUserId method' };
+    const [rows] = await pool.execute(
+      `SELECT ci.id, ci.product_id, ci.quantity,
+              p.name, p.price, p.image_url, p.stock, p.category
+       FROM cart_items ci
+       JOIN products p ON ci.product_id = p.id
+       WHERE ci.user_id = ?
+       ORDER BY ci.created_at ASC`,
+      [userId]
+    );
+    return rows;
+  },
+
+  async findCartItemById(cartItemId) {
+    const [rows] = await pool.execute(
+      `SELECT ci.id, ci.user_id, ci.product_id, ci.quantity,
+              p.name, p.price, p.image_url, p.stock, p.category
+       FROM cart_items ci
+       JOIN products p ON ci.product_id = p.id
+       WHERE ci.id = ?`,
+      [cartItemId]
+    );
+    return rows[0] || null;
   },
 
   async addItem(userId, productId, quantity) {
-    // Database query will be implemented later
-    return { message: 'Cart repository - addItem method' };
+    await pool.execute(
+      `INSERT INTO cart_items (user_id, product_id, quantity)
+       VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE quantity = quantity + VALUES(quantity)`,
+      [userId, productId, quantity]
+    );
   },
 
   async updateItem(cartItemId, quantity) {
-    // Database query will be implemented later
-    return { message: 'Cart repository - updateItem method' };
+    await pool.execute(
+      'UPDATE cart_items SET quantity = ? WHERE id = ?',
+      [quantity, cartItemId]
+    );
   },
 
   async removeItem(cartItemId) {
-    // Database query will be implemented later
-    return { message: 'Cart repository - removeItem method' };
+    await pool.execute('DELETE FROM cart_items WHERE id = ?', [cartItemId]);
   },
 
   async clearCart(userId) {
-    // Database query will be implemented later
-    return { message: 'Cart repository - clearCart method' };
+    await pool.execute('DELETE FROM cart_items WHERE user_id = ?', [userId]);
   },
 };
 

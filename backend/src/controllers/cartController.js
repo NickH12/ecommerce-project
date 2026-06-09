@@ -1,13 +1,14 @@
 const cartService = require('../services/cartService');
-const { HTTP_STATUS } = require('../config/constants');
+const { HTTP_STATUS, SUCCESS_MESSAGES } = require('../config/constants');
 
 const cartController = {
   async getCart(req, res, next) {
     try {
-      // Implementation will be added later
+      const cart = await cartService.getCart(req.user.userId);
+
       res.status(HTTP_STATUS.OK).json({
         success: true,
-        message: 'Get cart endpoint - to be implemented',
+        data: cart,
       });
     } catch (error) {
       next(error);
@@ -16,10 +17,13 @@ const cartController = {
 
   async addToCart(req, res, next) {
     try {
-      // Implementation will be added later
+      const { productId, quantity = 1 } = req.body;
+      const cart = await cartService.addToCart(req.user.userId, productId, quantity);
+
       res.status(HTTP_STATUS.CREATED).json({
         success: true,
-        message: 'Add to cart endpoint - to be implemented',
+        message: SUCCESS_MESSAGES.CART_UPDATED,
+        data: cart,
       });
     } catch (error) {
       next(error);
@@ -28,10 +32,13 @@ const cartController = {
 
   async updateCartItem(req, res, next) {
     try {
-      // Implementation will be added later
+      const { quantity } = req.body;
+      const cart = await cartService.updateCartItem(req.user.userId, req.params.id, quantity);
+
       res.status(HTTP_STATUS.OK).json({
         success: true,
-        message: 'Update cart item endpoint - to be implemented',
+        message: SUCCESS_MESSAGES.CART_UPDATED,
+        data: cart,
       });
     } catch (error) {
       next(error);
@@ -40,10 +47,12 @@ const cartController = {
 
   async removeFromCart(req, res, next) {
     try {
-      // Implementation will be added later
+      const cart = await cartService.removeFromCart(req.user.userId, req.params.id);
+
       res.status(HTTP_STATUS.OK).json({
         success: true,
-        message: 'Remove from cart endpoint - to be implemented',
+        message: SUCCESS_MESSAGES.CART_UPDATED,
+        data: cart,
       });
     } catch (error) {
       next(error);
@@ -52,10 +61,12 @@ const cartController = {
 
   async clearCart(req, res, next) {
     try {
-      // Implementation will be added later
+      const cart = await cartService.clearCart(req.user.userId);
+
       res.status(HTTP_STATUS.OK).json({
         success: true,
-        message: 'Clear cart endpoint - to be implemented',
+        message: SUCCESS_MESSAGES.CART_UPDATED,
+        data: cart,
       });
     } catch (error) {
       next(error);

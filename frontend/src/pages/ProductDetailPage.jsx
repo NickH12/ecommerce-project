@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import { productAPI } from '../api/productAPI';
+import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 
 function ProductDetailPage() {
   const { id } = useParams();
+  const { user } = useAuth();
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [adding, setAdding] = useState(false);
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -22,6 +29,24 @@ function ProductDetailPage() {
 
     fetchProduct();
   }, [id]);
+
+  const handleAddToCart = async () => {
+    if (!user) {
+      toast.info('Please log in to add items to your cart');
+      navigate('/login');
+      return;
+    }
+
+    setAdding(true);
+    try {
+      await addToCart(product.id, 1);
+      toast.success('Added to cart');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to add to cart');
+    } finally {
+      setAdding(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -58,13 +83,28 @@ function ProductDetailPage() {
             ${product.price.toFixed(2)}
           </p>
           <p style={{ margin: '0 0 1rem', lineHeight: 1.6 }}>{product.description}</p>
-          <p style={{ margin: 0 }}>
+          <p style={{ margin: '0 0 1rem' }}>
             {product.stock > 0 ? (
               <span style={{ color: '#28a745' }}>In stock ({product.stock} available)</span>
             ) : (
               <span style={{ color: '#dc3545' }}>Out of stock</span>
             )}
           </p>
+          <button
+            onClick={handleAddToCart}
+            disabled={adding || product.stock === 0}
+            style={{
+              padding: '0.75rem 1.5rem',
+              background: product.stock === 0 ? '#ccc' : '#007bff',
+              color: 'white',
+              border: 'none',
+              borderRadius: '4px',
+              cursor: product.stock === 0 ? 'not-allowed' : 'pointer',
+              fontSize: '1rem',
+            }}
+          >
+            {product.stock === 0 ? 'Out of Stock' : adding ? 'Adding...' : 'Add to Cart'}
+          </button>
         </div>
       </div>
     </div>
