@@ -121,20 +121,36 @@ function CartPage() {
             <p style={{ fontSize: '1.25rem', fontWeight: 'bold' }}>
               Total: ${getCartTotal().toFixed(2)}
             </p>
-            <button
-              onClick={handleClearCart}
-              style={{
-                marginTop: '1rem',
-                background: '#6c757d',
-                color: 'white',
-                border: 'none',
-                padding: '0.5rem 1rem',
-                borderRadius: '4px',
-                cursor: 'pointer',
-              }}
-            >
-              Clear Cart
-            </button>
+            <div style={{ marginTop: '1rem', display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+              <button
+                onClick={handleClearCart}
+                style={{
+                  background: '#6c757d',
+                  color: 'white',
+                  border: 'none',
+                  padding: '0.5rem 1rem',
+                  borderRadius: '4px',
+                  cursor: 'pointer',
+                }}
+              >
+                Clear Cart
+              </button>
+              <Link
+                to="/checkout"
+                style={{
+                  background: '#28a745',
+                  color: 'white',
+                  border: 'none',
+                  padding: '0.5rem 1rem',
+                  borderRadius: '4px',
+                  cursor: 'pointer',
+                  textDecoration: 'none',
+                  display: 'inline-block',
+                }}
+              >
+                Proceed to Checkout
+              </Link>
+            </div>
           </div>
         </>
       )}

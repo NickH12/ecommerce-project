@@ -1,13 +1,15 @@
 const orderService = require('../services/orderService');
-const { HTTP_STATUS } = require('../config/constants');
+const { HTTP_STATUS, SUCCESS_MESSAGES } = require('../config/constants');
 
 const orderController = {
   async createOrder(req, res, next) {
     try {
-      // Implementation will be added later
+      const order = await orderService.createOrder(req.user.userId, req.body);
+
       res.status(HTTP_STATUS.CREATED).json({
         success: true,
-        message: 'Create order endpoint - to be implemented',
+        message: SUCCESS_MESSAGES.ORDER_CREATED,
+        data: { order },
       });
     } catch (error) {
       next(error);
@@ -16,10 +18,11 @@ const orderController = {
 
   async getUserOrders(req, res, next) {
     try {
-      // Implementation will be added later
+      const orders = await orderService.getUserOrders(req.user.userId);
+
       res.status(HTTP_STATUS.OK).json({
         success: true,
-        message: 'Get user orders endpoint - to be implemented',
+        data: { orders },
       });
     } catch (error) {
       next(error);
@@ -28,10 +31,11 @@ const orderController = {
 
   async getOrderById(req, res, next) {
     try {
-      // Implementation will be added later
+      const order = await orderService.getOrderById(req.user.userId, req.params.id);
+
       res.status(HTTP_STATUS.OK).json({
         success: true,
-        message: 'Get order by ID endpoint - to be implemented',
+        data: { order },
       });
     } catch (error) {
       next(error);
