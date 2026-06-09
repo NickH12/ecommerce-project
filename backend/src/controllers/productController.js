@@ -4,10 +4,11 @@ const { HTTP_STATUS } = require('../config/constants');
 const productController = {
   async getAllProducts(req, res, next) {
     try {
-      // Implementation will be added later
+      const products = await productService.getAllProducts();
+
       res.status(HTTP_STATUS.OK).json({
         success: true,
-        message: 'Get all products endpoint - to be implemented',
+        data: { products },
       });
     } catch (error) {
       next(error);
@@ -16,10 +17,11 @@ const productController = {
 
   async getProductById(req, res, next) {
     try {
-      // Implementation will be added later
+      const product = await productService.getProductById(req.params.id);
+
       res.status(HTTP_STATUS.OK).json({
         success: true,
-        message: 'Get product by ID endpoint - to be implemented',
+        data: { product },
       });
     } catch (error) {
       next(error);
